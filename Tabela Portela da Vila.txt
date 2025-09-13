@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frações Associadas - Tabela Interativa</title>
+   <style>
+    * {
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+        padding: 20px;
+        background-color: #f5f7f9;
+        color: #333;
+    }
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background-color: #fff;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    }
+    h1 {
+        color: #2c3e50;
+        text-align: center;
+        margin-bottom: 10px;
+        font-size: 2rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    h2 {
+        text-align: center;
+        color: #b58900; /* dourado elegante */
+        font-weight: 600;
+        margin-bottom: 30px;
+        letter-spacing: 1px;
+    }
+    .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 25px;
+        padding: 15px;
+        background-color: #fdfdfd;
+        border: 1px solid #eee;
+        border-radius: 8px;
+    }
+    .filter-group {
+        flex: 1;
+        min-width: 180px;
+    }
+    label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 600;
+        color: #444;
+    }
+    select, input {
+        width: 100%;
+        padding: 9px 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 14px;
+        transition: all 0.2s ease;
+    }
+    select:focus, input:focus {
+        outline: none;
+        border-color: #b58900;
+        box-shadow: 0 0 0 2px rgba(181,137,0,0.2);
+    }
+    table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        overflow: hidden;
+        border-radius: 10px;
+    }
+    th, td {
+        padding: 14px 16px;
+        text-align: left;
+    }
+    th {
+        background: linear-gradient(135deg, #2c3e50, #34495e);
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        position: relative;
+        user-select: none;
+    }
+    th:hover {
+        background: linear-gradient(135deg, #1a2530, #2c3e50);
+    }
+    th::after {
+        content: '↕';
+        position: absolute;
+        right: 10px;
+        opacity: 0.5;
+        font-size: 0.9rem;
+    }
+    th.asc::after {
+        content: '↑';
+        opacity: 1;
+    }
+    th.desc::after {
+        content: '↓';
+        opacity: 1;
+    }
+    tr:nth-child(even) td {
+        background-color: #fafafa;
+    }
+    tr:hover td {
+        background-color: #f0f4f8;
+    }
+    td {
+        border-bottom: 1px solid #eee;
+        font-size: 14px;
+    }
+    td:first-child {
+        font-weight: 500;
+        color: #2c3e50;
+    }
+    .status-disponivel {
+        color: #28a745;
+        font-weight: 600;
+    }
+    .status-vendido {
+        color: #dc3545;
+        font-weight: 600;
+    }
+    .status-reservado {
+        color: #d39e00;
+        font-weight: 600;
+    }
+    .no-results {
+        text-align: center;
+        padding: 30px;
+        color: #6c757d;
+        font-style: italic;
+    }
+    @media (max-width: 768px) {
+        .controls {
+            flex-direction: column;
+        }
+        th, td {
+            padding: 10px;
+            font-size: 13px;
+        }
+    }
+</style>
+
+</head>
+<body>
+   <div class="container mx-auto text-center my-8">
+  <h1 class="text-4xl font-bold">URBANIZAÇÃO PORTELA DA VILA</h1>
+  <h2 class="text-lg text-yellow-600 mt-2 font-semibold">TABELA EXCLUSIVA</h2>
+
+        <div class="controls">
+            <div class="filter-group">
+                <label for="filter-tipologia">Tipologia</label>
+                <select id="filter-tipologia">
+                    <option value="">Todas</option>
+                    <option value="T2">T2</option>
+                    <option value="T3">T3</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="filter-piso">Piso</label>
+                <select id="filter-piso">
+                    <option value="">Todos</option>
+                    <option value="R/C">R/C</option>
+                    <option value="1">1º</option>
+                    <option value="2">2º</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="filter-estado">Estado</label>
+                <select id="filter-estado">
+                    <option value="">Todos</option>
+                    <option value="Disponível">Disponível</option>
+                    <option value="Vendido">Vendido</option>
+                    <option value="Reservado">Reservado</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="filter-eficiencia">Eficiência Energética</label>
+                <select id="filter-eficiencia">
+                    <option value="">Todas</option>
+                    <option value="A">A</option>
+                    <option value="A+">A+</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="search">Pesquisar</label>
+                <input type="text" id="search" placeholder="Referência, preço...">
+            </div>
+        </div>
+        
+        <table id="fracoes-table">
+            <thead>
+                <tr>
+                    <th data-sort="referencia">Referência</th>
+                    <th data-sort="tipologia">Tipologia</th>
+                    <th data-sort="piso">Piso</th>
+                    <th data-sort="areaBruta">Área Bruta (m²)</th>
+                    <th data-sort="areaInterior">Área Interior (m²)</th>
+                    <th data-sort="estacionamento">Estacionamento</th>
+                    <th data-sort="eficiencia">Eficiência Energética</th>
+                    <th data-sort="preco">Preço (€)</th>
+                    <th data-sort="estado">Estado</th>
+                </tr>
+            </thead>
+            <tbody id="table-body">
+                <!-- Os dados serão inseridos aqui via JavaScript -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Dados das frações
+        const fracoes = [
+            {codigo: "127011052-7", tipo: "Apartamento", tipologia: "T2", piso: "R/C", areaBruta: 81, areaInterior: 73, estacionamento: 1, eficiencia: "A", preco: 316000, estado: "Disponivel"},
+            {codigo: "127011052-16", tipo: "Apartamento", tipologia: "T2", piso: "R/C", areaBruta: 87, areaInterior: 78, estacionamento: 1, eficiencia: "A+", preco: 320000, estado: "Disponível"},
+            {codigo: "127011052-17", tipo: "Apartamento", tipologia: "T2", piso: "R/C", areaBruta: 81, areaInterior: 72, estacionamento: 1, eficiencia: "A", preco: 320000, estado: "Disponível"},
+            {codigo: "127011052-26", tipo: "Apartamento", tipologia: "T2", piso: "R/C", areaBruta: 87, areaInterior: 77, estacionamento: 1, eficiencia: "A", preco: 320000, estado: "Disponível"},
+            {codigo: "127011052-29", tipo: "Apartamento", tipologia: "T2", piso: "1", areaBruta: 82, areaInterior: 73, estacionamento: 1, eficiencia: "A", preco: 325000, estado: "Disponível"},
+            {codigo: "127011052-27", tipo: "Apartamento", tipologia: "T3", piso: "1", areaBruta: 95, areaInterior: 90, estacionamento: 2, eficiencia: "A", preco: 350000, estado: "Disponível"},
+            {codigo: "127011052-25", tipo: "Apartamento", tipologia: "T3", piso: "R/C", areaBruta: 87, areaInterior: 78, estacionamento: 1, eficiencia: "A", preco: 355000, estado: "Disponível"},
+            {codigo: "127011052-13", tipo: "Apartamento", tipologia: "T3", piso: "1", areaBruta: 87, areaInterior: 79, estacionamento: 2, eficiencia: "A+", preco: 335000, estado: "Vendido"},
+            {codigo: "127011052-8", tipo: "Apartamento", tipologia: "T2", piso: "1", areaBruta: 82, areaInterior: 74, estacionamento: 1, eficiencia: "A", preco: 295000, estado: "Vendido"},
+            {codigo: "127011052-5", tipo: "Apartamento", tipologia: "T2", piso: "R/C", areaBruta: 87, areaInterior: 79, estacionamento: 1, eficiencia: "A+", preco: 295000, estado: "Vendido"},
+            {codigo: "127011052-9", tipo: "Apartamento", tipologia: "T2", piso: "2", areaBruta: 82, areaInterior: 74, estacionamento: 1, eficiencia: "A", preco: 316000, estado: "Vendido"},
+            {codigo: "127011052-21", tipo: "Apartamento", tipologia: "T2", piso: "2", areaBruta: 99, areaInterior: 88, estacionamento: 1, eficiencia: "A", preco: 316000, estado: "Vendido"},
+            {codigo: "127011052-18", tipo: "Apartamento", tipologia: "T2", piso: "1", areaBruta: 100, areaInterior: 90, estacionamento: 1, eficiencia: "A", preco: 316000, estado: "Reservado"},
+            {codigo: "127011052-20", tipo: "Apartamento", tipologia: "T2", piso: "1", areaBruta: 82, areaInterior: 73, estacionamento: 1, eficiencia: "A", preco: 320000, estado: "Vendido"},
+            {codigo: "127011052-19", tipo: "Apartamento", tipologia: "T2", piso: "1", areaBruta: 99, areaInterior: 88, estacionamento: 1, eficiencia: "A", preco: 320000, estado: "Vendido"},
+            {codigo: "127011052-23", tipo: "Apartamento", tipologia: "T2", piso: "2", areaBruta: 64, areaInterior: 57, estacionamento: 1, eficiencia: "A", preco: 320000, estado: "Vendido"},
+            {codigo: "127011052-22", tipo: "Apartamento", tipologia: "T2", piso: "2", areaBruta: 90, areaInterior: 81, estacionamento: 1, eficiencia: "A", preco: 320000, estado: "Reservado"},
+            {codigo: "127011052-11", tipo: "Apartamento", tipologia: "T3", piso: "2", areaBruta: 90, areaInterior: 81, estacionamento: 2, eficiencia: "A", preco: 335000, estado: "Vendido"},
+            {codigo: "127011052-10", tipo: "Apartamento", tipologia: "T3", piso: "2", areaBruta: 100, areaInterior: 90, estacionamento: 2, eficiencia: "A+", preco: 335000, estado: "Vendido"},
+            {codigo: "127011052-12", tipo: "Apartamento", tipologia: "T3", piso: "1", areaBruta: 100, areaInterior: 90, estacionamento: 2, eficiencia: "A+", preco: 350000, estado: "Vendido"}
+        ];
+
+        // Elementos DOM
+        const tableBody = document.getElementById('table-body');
+        const filterTipologia = document.getElementById('filter-tipologia');
+        const filterPiso = document.getElementById('filter-piso');
+        const filterEstado = document.getElementById('filter-estado');
+        const filterEficiencia = document.getElementById('filter-eficiencia');
+        const searchInput = document.getElementById('search');
+        const tableHeaders = document.querySelectorAll('th[data-sort]');
+
+        // Variáveis para ordenação
+        let currentSort = { column: null, direction: 'asc' };
+
+        // Função para formatar o preço
+        function formatPrice(price) {
+            return new Intl.NumberFormat('pt-PT').format(price);
+        }
+
+        // Função para renderizar a tabela
+        function renderTable(data) {
+            tableBody.innerHTML = '';
+            
+            if (data.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="9" class="no-results">Nenhum resultado encontrado</td></tr>';
+                return;
+            }
+            
+            data.forEach(fraccao => {
+                const row = document.createElement('tr');
+                
+                // Aplicar classe de status para colorir
+                let statusClass = '';
+                if (fraccao.estado === 'Disponível') statusClass = 'status-disponivel';
+                else if (fraccao.estado === 'Vendido') statusClass = 'status-vendido';
+                else if (fraccao.estado === 'Reservado') statusClass = 'status-reservado';
+                
+                row.innerHTML = `
+                    <td>${fraccao.codigo}</td>
+                    <td>${fraccao.tipologia}</td>
+                    <td>${fraccao.piso}</td>
+                    <td>${fraccao.areaBruta}</td>
+                    <td>${fraccao.areaInterior}</td>
+                    <td>${fraccao.estacionamento}</td>
+                    <td>${fraccao.eficiencia}</td>
+                    <td>${formatPrice(fraccao.preco)}</td>
+                    <td class="${statusClass}">${fraccao.estado}</td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Função para filtrar os dados
+        function filterData() {
+            const tipologiaValue = filterTipologia.value;
+            const pisoValue = filterPiso.value;
+            const estadoValue = filterEstado.value;
+            const eficienciaValue = filterEficiencia.value;
+            const searchValue = searchInput.value.toLowerCase();
+            
+            return fracoes.filter(fraccao => {
+                return (
+                    (tipologiaValue === '' || fraccao.tipologia === tipologiaValue) &&
+                    (pisoValue === '' || fraccao.piso === pisoValue) &&
+                    (estadoValue === '' || fraccao.estado === estadoValue) &&
+                    (eficienciaValue === '' || fraccao.eficiencia === eficienciaValue) &&
+                    (searchValue === '' || 
+                     fraccao.codigo.toLowerCase().includes(searchValue) ||
+                     fraccao.preco.toString().includes(searchValue) ||
+                     fraccao.tipologia.toLowerCase().includes(searchValue))
+                );
+            });
+        }
+
+        // Função para ordenar os dados
+        function sortData(data, column, direction) {
+            return [...data].sort((a, b) => {
+                let valueA = a[column];
+                let valueB = b[column];
+                
+                // Converter para número se for possível
+                if (!isNaN(valueA) && !isNaN(valueB)) {
+                    valueA = parseFloat(valueA);
+                    valueB = parseFloat(valueB);
+                }
+                
+                if (valueA < valueB) return direction === 'asc' ? -1 : 1;
+                if (valueA > valueB) return direction === 'asc' ? 1 : -1;
+                return 0;
+            });
+        }
+
+        // Função para atualizar a tabela com filtros e ordenação
+        function updateTable() {
+            let filteredData = filterData();
+            
+            if (currentSort.column) {
+                filteredData = sortData(filteredData, currentSort.column, currentSort.direction);
+            }
+            
+            renderTable(filteredData);
+        }
+
+        // Adicionar event listeners para os filtros
+        filterTipologia.addEventListener('change', updateTable);
+        filterPiso.addEventListener('change', updateTable);
+        filterEstado.addEventListener('change', updateTable);
+        filterEficiencia.addEventListener('change', updateTable);
+        searchInput.addEventListener('input', updateTable);
+
+        // Adicionar event listeners para ordenação
+        tableHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const column = header.getAttribute('data-sort');
+                
+                // Resetar outras colunas
+                tableHeaders.forEach(h => {
+                    if (h !== header) {
+                        h.classList.remove('asc', 'desc');
+                    }
+                });
+                
+                // Alternar direção ou definir nova ordenação
+                if (currentSort.column === column) {
+                    currentSort.direction = currentSort.direction === 'asc' ? 'desc' : 'asc';
+                } else {
+                    currentSort.column = column;
+                    currentSort.direction = 'asc';
+                }
+                
+                // Atualizar classes visuais
+                header.classList.remove('asc', 'desc');
+                header.classList.add(currentSort.direction);
+                
+                updateTable();
+            });
+        });
+
+        // Inicializar a tabela
+        updateTable();
+    </script>
+</body>
+</html>
